@@ -1,0 +1,710 @@
+/* GREEN BUDDY - Playful Botanical Theme
+   Designed for the existing Green Buddy HTML + JavaScript.
+   Replace the contents of style.css with this file.
+*/
+
+:root {
+    --leaf: #527a46;
+    --leaf-dark: #345b36;
+    --sage: #dce8d2;
+    --sage-light: #eff4e9;
+    --cream: #fffaf0;
+    --paper: #fffdf8;
+    --terracotta: #c97855;
+    --sun: #e8bd67;
+    --ink: #344236;
+    --muted: #788276;
+    --line: #e8e8d9;
+    --shadow: 0 12px 28px rgba(69, 91, 55, 0.09);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 90px;
+}
+
+body {
+    font-family: "Trebuchet MS", "Segoe UI", sans-serif;
+    color: var(--ink);
+    background-color: var(--cream);
+    line-height: 1.65;
+    background-image: radial-gradient(#dce8d2 0.7px, transparent 0.7px);
+    background-size: 22px 22px;
+}
+
+button, input, select {
+    font: inherit;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+button {
+    cursor: pointer;
+    border: none;
+    transition: 0.22s ease;
+}
+
+/* Top navigation */
+header {
+    position: sticky;
+    top: 0;
+    z-index: 20;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 15px;
+    padding: 15px 7%;
+    background: rgba(255, 250, 240, 0.94);
+    backdrop-filter: blur(12px);
+    border-bottom: 2px solid var(--sage);
+}
+
+header h1 {
+    color: var(--leaf-dark);
+    font-size: 1.65rem;
+    letter-spacing: -1px;
+}
+
+nav {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 5px;
+}
+
+nav a {
+    padding: 8px 13px;
+    color: #65715f;
+    font-size: 0.91rem;
+    font-weight: bold;
+    border-radius: 30px;
+}
+
+nav a:hover {
+    color: var(--paper);
+    background: var(--leaf);
+}
+
+/* Hero */
+body > .container {
+    width: min(1120px, 88%);
+    margin: 55px auto 75px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    gap: 45px;
+}
+
+.section {
+    padding: 25px 0;
+}
+
+.section h2 {
+    max-width: 570px;
+    color: var(--leaf-dark);
+    font-family: Georgia, serif;
+    font-size: clamp(2.4rem, 5vw, 4rem);
+    line-height: 1.08;
+    letter-spacing: -1.5px;
+    margin-bottom: 22px;
+}
+
+.section p {
+    max-width: 540px;
+    margin: 11px 0;
+    color: var(--muted);
+    font-size: 1.02rem;
+}
+
+.section a {
+    display: inline-block;
+    margin-top: 18px;
+    padding: 12px 25px;
+    color: white;
+    background: var(--terracotta);
+    border-radius: 30px 30px 30px 5px;
+    font-weight: bold;
+    box-shadow: 0 7px 0 #a95e43;
+}
+
+.section a:hover {
+    transform: translateY(3px);
+    box-shadow: 0 4px 0 #a95e43;
+}
+
+.hero-image {
+    position: relative;
+}
+
+.hero-image::before {
+    content: "";
+    position: absolute;
+    inset: 17px -13px -13px 17px;
+    z-index: -1;
+    background: var(--sun);
+    border-radius: 48% 52% 38% 62% / 45% 38% 62% 55%;
+}
+
+.hero-image img {
+    display: block;
+    width: 100%;
+    height: 390px;
+    object-fit: cover;
+    border: 9px solid var(--paper);
+    border-radius: 48% 52% 38% 62% / 45% 38% 62% 55%;
+    box-shadow: var(--shadow);
+}
+
+/* Section headings */
+.title {
+    text-align: center;
+    margin-bottom: 32px;
+}
+
+.title h2 {
+    color: var(--leaf-dark);
+    font-family: Georgia, serif;
+    font-size: clamp(1.8rem, 3vw, 2.45rem);
+    line-height: 1.25;
+    margin-bottom: 8px;
+}
+
+.title p {
+    color: var(--muted);
+}
+
+/* About */
+.about {
+    padding: 75px 10%;
+    text-align: center;
+    background: var(--sage-light);
+    border-top: 1px solid var(--sage);
+    border-bottom: 1px solid var(--sage);
+}
+
+.about .title {
+    margin-bottom: 20px;
+}
+
+.about > p {
+    max-width: 850px;
+    margin: auto;
+    color: #667361;
+    font-size: 1.02rem;
+}
+
+/* Feature and tip cards */
+.features,
+.tips {
+    padding: 75px 7%;
+}
+
+.features .container,
+.tips .container {
+    width: min(1120px, 100%);
+    margin: auto;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 22px;
+}
+
+.card {
+    position: relative;
+    padding: 29px 25px;
+    background: var(--paper);
+    border: 1px solid var(--line);
+    border-radius: 22px 22px 22px 5px;
+    box-shadow: var(--shadow);
+    transition: transform 0.25s ease;
+}
+
+.card:nth-child(2) {
+    background: #f7f0df;
+}
+
+.card:nth-child(3) {
+    background: #f0f3e9;
+}
+
+.card:hover {
+    transform: translateY(-7px) rotate(-1deg);
+}
+
+.card h3 {
+    color: var(--leaf-dark);
+    font-family: Georgia, serif;
+    font-size: 1.2rem;
+    margin-bottom: 12px;
+}
+
+.card p {
+    color: var(--muted);
+    font-size: 0.96rem;
+}
+
+/* Watering dashboard */
+.wateringdashboard {
+    padding: 75px 7%;
+    background: #eaf0e2;
+    border-top: 1px solid var(--sage);
+    border-bottom: 1px solid var(--sage);
+}
+
+#wateringstats {
+    width: min(1120px, 100%);
+    margin: 0 auto 28px;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 16px;
+}
+
+.statcard {
+    padding: 22px;
+    background: var(--paper);
+    border-radius: 18px;
+    border-bottom: 5px solid var(--leaf);
+    box-shadow: var(--shadow);
+}
+
+.statcard:nth-child(2) {
+    border-color: #d7ad59;
+}
+
+.statcard:nth-child(3) {
+    border-color: #6e9eaa;
+}
+
+.statcard:nth-child(4) {
+    border-color: var(--terracotta);
+}
+
+.statcard h3 {
+    color: var(--muted);
+    font-size: 0.91rem;
+}
+
+.statcard h2 {
+    color: var(--leaf-dark);
+    font-family: Georgia, serif;
+    font-size: 2.2rem;
+    margin-top: 5px;
+}
+
+.wateringlist {
+    width: min(1120px, 100%);
+    margin: auto;
+    padding: 27px;
+    background: var(--paper);
+    border: 1px solid var(--line);
+    border-radius: 22px;
+    box-shadow: var(--shadow);
+}
+
+.wateringlist > h3 {
+    color: var(--leaf-dark);
+    font-family: Georgia, serif;
+    font-size: 1.3rem;
+    margin-bottom: 17px;
+}
+
+#wateringschedule {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+    gap: 15px;
+}
+
+.wateringitem {
+    padding: 19px;
+    background: var(--sage-light);
+    border: 1px dashed #b8c9ad;
+    border-radius: 15px;
+}
+
+.wateringitem h3 {
+    color: var(--leaf-dark);
+    margin-bottom: 7px;
+}
+
+.wateringitem p {
+    color: var(--muted);
+    font-size: 0.92rem;
+    margin: 5px 0;
+}
+
+/* Plant collection */
+.addplant {
+    padding: 75px 7%;
+}
+
+.addplant > h2 {
+    width: min(1120px, 100%);
+    margin: 0 auto 20px;
+    color: var(--leaf-dark);
+    font-family: Georgia, serif;
+    font-size: 1.45rem;
+}
+
+#plantcard {
+    width: min(1120px, 100%);
+    margin: 0 auto 28px;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(245px, 1fr));
+    gap: 23px;
+}
+
+.cards {
+    overflow: hidden;
+    padding-bottom: 19px;
+    background: var(--paper);
+    border: 1px solid var(--line);
+    border-radius: 20px 20px 20px 5px;
+    box-shadow: var(--shadow);
+    transition: transform 0.22s ease;
+}
+
+.cards:hover {
+    transform: translateY(-6px);
+}
+
+.cards img {
+    display: block;
+    width: 100%;
+    height: 190px;
+    object-fit: cover;
+    background: var(--sage);
+}
+
+.cards h3 {
+    color: var(--leaf-dark);
+    font-family: Georgia, serif;
+    font-size: 1.12rem;
+    margin: 16px 17px 8px;
+}
+
+.cards p {
+    color: var(--muted);
+    font-size: 0.91rem;
+    margin: 6px 17px;
+    overflow-wrap: anywhere;
+}
+
+.cards button {
+    margin: 12px 0 0 13px;
+    padding: 8px 12px;
+    color: var(--leaf-dark);
+    background: var(--sage);
+    border: 1px solid #ccdac2;
+    border-radius: 20px;
+    font-size: 0.82rem;
+    font-weight: bold;
+}
+
+.cards button:hover {
+    color: white;
+    background: var(--leaf);
+}
+
+.addplant > a {
+    display: table;
+    margin: auto;
+}
+
+.addplant > a button,
+#plantform button,
+#weather button,
+.wateringitem button {
+    padding: 11px 21px;
+    color: white;
+    background: var(--leaf);
+    border-radius: 25px 25px 25px 5px;
+    font-weight: bold;
+}
+
+.addplant > a button:hover,
+#plantform button:hover,
+#weather button:hover,
+.wateringitem button:hover {
+    background: var(--leaf-dark);
+    transform: translateY(-2px);
+}
+
+/* Plant form */
+#plantform {
+    padding: 75px 7%;
+    background: #f0f3e9;
+    background: url(plantsimg.jpg);
+    background-repeat: no-repeat;
+    background-size: cover;
+}
+
+#addform {
+    width: min(550px, 100%);
+    margin: auto;
+    padding: 30px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    background: var(--paper);
+    border: 1px solid var(--line);
+    border-radius: 25px 25px 25px 6px;
+    box-shadow: var(--shadow);
+}
+
+#addform label {
+    color: var(--leaf-dark);
+    font-size: 0.93rem;
+    font-weight: bold;
+    margin-top: 6px;
+}
+
+#addform input,
+#addform select,
+#weather input {
+    width: 100%;
+    min-height: 45px;
+    padding: 11px 13px;
+    color: var(--ink);
+    background: #fffefb;
+    border: 1px solid #dce4d5;
+    border-radius: 10px;
+    outline: none;
+}
+
+#addform input:focus,
+#addform select:focus,
+#weather input:focus {
+    border-color: var(--leaf);
+    box-shadow: 0 0 0 3px rgba(82, 122, 70, 0.13);
+}
+
+#addform button {
+    margin-top: 9px;
+}
+
+#addform button[type="button"] {
+    color: var(--leaf-dark);
+    background: var(--sage);
+}
+
+/* Weather */
+.weathersection {
+    padding: 75px 7%;
+    text-align: center;
+}
+
+#cityinput {
+    width: min(390px, 100%);
+    margin: 0 8px 12px 0;
+}
+
+#weatherbtn {
+    min-height: 45px;
+    padding: 10px 22px;
+}
+
+#weatherinfo {
+    width: min(650px, 100%);
+    margin: 25px auto 0;
+    padding: 24px;
+    text-align: left;
+    background: var(--paper);
+    border: 1px solid var(--line);
+    border-left: 5px solid var(--sun);
+    border-radius: 18px;
+    box-shadow: var(--shadow);
+}
+
+#weatherinfo h3 {
+    color: var(--leaf-dark);
+    font-family: Georgia, serif;
+    font-size: 1.3rem;
+    margin-bottom: 10px;
+}
+
+#weatherinfo p {
+    color: var(--muted);
+    margin: 7px 0;
+}
+
+/* Recommendation groups */
+.recommendation {
+    padding: 75px 7%;
+    background: var(--sage-light);
+}
+
+#suggestions {
+    width: min(1120px, 100%);
+    margin: auto;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 18px;
+}
+
+.suggestion-group {
+    padding: 23px;
+    background: var(--paper);
+    border: 1px solid var(--line);
+    border-radius: 20px 20px 20px 5px;
+    box-shadow: var(--shadow);
+}
+
+.suggestion-group h3 {
+    color: var(--leaf-dark);
+    font-family: Georgia, serif;
+    font-size: 1.08rem;
+    margin-bottom: 12px;
+}
+
+.suggestion-group p {
+    color: var(--muted);
+    font-size: 0.92rem;
+    padding: 9px 0;
+    border-bottom: 1px solid var(--line);
+}
+
+.suggestion-group p:last-child {
+    border-bottom: none;
+}
+
+/* Footer */
+footer {
+    padding: 42px 20px;
+    text-align: center;
+    color: #f8f5e9;
+    background: var(--leaf-dark);
+    border-top: 7px solid var(--sun);
+}
+
+footer h2 {
+    color: white;
+    font-family: Georgia, serif;
+    font-size: 1.7rem;
+    margin-bottom: 8px;
+}
+
+footer p {
+    color: #d9e5d3;
+    font-size: 0.92rem;
+    margin: 5px 0;
+}
+
+/* Responsive */
+@media (max-width: 900px) {
+    header {
+        justify-content: center;
+    }
+
+    body > .container {
+        width: 90%;
+        gap: 28px;
+    }
+
+    #wateringstats {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .features .container,
+    .tips .container {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 650px) {
+    html {
+        scroll-padding-top: 145px;
+    }
+
+    header {
+        padding: 13px 5%;
+    }
+
+    header h1 {
+        font-size: 1.45rem;
+    }
+
+    nav {
+        gap: 2px;
+    }
+
+    nav a {
+        padding: 7px 9px;
+        font-size: 0.83rem;
+    }
+
+    body > .container {
+        grid-template-columns: 1fr;
+        margin: 35px auto 60px;
+        gap: 28px;
+    }
+
+    .section {
+        text-align: center;
+    }
+
+    .section h2,
+    .section p {
+        margin-left: auto;
+        margin-right: auto;
+    }
+
+    .hero-image img {
+        height: 270px;
+    }
+
+    .about,
+    .features,
+    .tips,
+    .wateringdashboard,
+    .addplant,
+    #plantform,
+    .weathersection,
+    .recommendation {
+        padding: 55px 6%;
+    }
+
+    .features .container,
+    .tips .container {
+        grid-template-columns: 1fr;
+    }
+
+    .statcard {
+        padding: 17px;
+    }
+
+    .statcard h2 {
+        font-size: 1.8rem;
+    }
+
+    .wateringlist {
+        padding: 19px;
+    }
+
+    #addform {
+        padding: 22px 18px;
+    }
+
+    #cityinput {
+        margin-right: 0;
+    }
+
+    #weatherbtn {
+        width: 100%;
+    }
+}
+
+@media (max-width: 380px) {
+    #wateringstats {
+        grid-template-columns: 1fr;
+    }
+}

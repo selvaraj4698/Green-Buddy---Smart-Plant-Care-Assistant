@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html>
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<title>Green Buddy</title>
+	<link rel="stylesheet" type="text/css" href="style.css">
+</head>
+<body>
+	<header>
+        <h1>🌿 Green Buddy</h1>
+        <nav>
+            <a href="#home">Home</a>
+            <a href="#about">About</a>
+            <a href="#plantcard">My Plants</a>
+            <a href="#plantform">Add Plant</a>
+            <a href="#weather">Weather</a>
+            <a href="#wateringdashboard">Dashbord</a>
+        </nav>
+    </header>
+
+	<div class="container" id="home">
+		<div class="section">
+			<h2>Bring Nature Into Your Life</h2>
+	        <p>
+	        	Welcome to Green Buddy, your smart plant care assistant.
+	        	Make plant care simple and enjoy a greener lifestyle.
+	        </p>
+	        <p>
+	        	Track your plants, manage watering schedules and
+	            discover useful plant care suggestions.
+	        </p>
+	        <a href="#plantform">Get Started</a>
+		</div>
+
+		<div class="hero-image">
+	        <img src="https://images.unsplash.com/photo-1416879595882-3373a0480b5b?w=700"
+	             alt="Beautiful green plants">
+	    </div>
+	</div>
+
+	<div class="about" id="about">
+		 <div class="title">
+            <h2>About Green Buddy</h2>
+            <p>Your plants deserve the best care.</p>
+        </div>
+
+        <p>
+            Green Buddy is a simple and smart plant care assistant
+            designed to help everyone take care of their plants.
+            Whether you have indoor plants or outdoor plants,
+            Green Buddy helps you organize your plant collection,
+            track watering dates and understand weather conditions.
+            Our goal is to make plant care easy and enjoyable for everyone.
+        </p>
+	</div>
+
+	<div class="features">
+        <div class="title">
+            <h2>What We Offer</h2>
+            <p>Everything you need to care for your plants.</p>
+        </div>
+
+        <div class="container">
+            <div class="card">
+                <h3>🌱 Plant Management</h3>
+                <p>
+                    Add, update and manage all your indoor
+                    and outdoor plants in one place.
+                </p>
+            </div>
+
+            <div class="card">
+                <h3>💧 Water Tracking</h3>
+                <p>
+                    Track your plant watering dates
+                    and know when your plants need water.
+                </p>
+            </div>
+
+            <div class="card">
+                <h3>⛅ Weather Updates</h3>
+                <p>
+                    Check your city weather and understand
+                    how weather affects your plants.
+                </p>
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <div class="wateringdashboard" id="wateringdashboard">
+        <div class="title">
+            <h2>💧 Plant Watering Dashboard</h2>
+            <p>Monitor your plant watering activities and maintain healthy plants.</p>
+        </div>
+
+        <div id="wateringstats">
+
+        </div>
+
+        <div class="wateringlist">
+            <h3>Today's Watering Schedule</h3>
+            <div id="wateringschedule">
+
+            </div>
+        </div>
+    </div>
+
+
+	<div class="addplant">
+		<div class="title">
+            <h2>My Plant Collection</h2>
+            <p>Manage and take care of your favourite plants.</p>
+        </div>
+		<h2>Your plants(<span id="totalplants">0</span>)</h2>
+		<div id="plantcard">
+
+		</div>
+		<a href="#plantform">
+			<button>Add Plant</button>
+		</a>
+		
+	</div>
+
+	<div id="plantform">
+		<div class="title">
+            <h2>Add Your New Plant</h2>
+            <p style="color: #910e06fa; font-weight: 600;">Enter your plant details and start tracking its care.</p>
+        </div>
+		<form id="addform">
+			<label>Plant name:</label>
+			<input type="text" id="plantname" placeholder="Enter Plant Name">
+			<label>Plant type:</label>
+			<select id="planttype">
+				<option value="">Select</option>
+				<option value="Indoor">Indoor</option>
+				<option value="Outdoor">Outdoor</option>
+			</select>
+			<label>Plant image:</label>
+			<input type="url" id="plantimage" placeholder="Add Image URL">
+			<label>Watering interval (days):</label>
+			<input type="number" id="waterdays" placeholder="Example: 3" min="1">
+			<button type="submit" id="submitbtn">Save plant</button>
+			<button type="button" id="canceleditbtn" hidden>Cancel</button>
+		</form>
+	</div>
+
+	<div class="weathersection" id="weather">
+		<div class="title">
+            <h2>⛅ Weather Information</h2>
+            <p>Know your local weather before caring for your plants.</p>
+        </div>
+		<input type="text" id="cityinput" placeholder="Enter Your City">
+		<button id="weatherbtn" onclick="getweather()">Get Weather</button>
+		<div id="weatherinfo">
+			<p>Weather information will appear here.</p>
+		</div>
+	</div>
+
+	<div class="recommendation">
+		<div class="title">
+            <h2>🌿 Plant Recommendations</h2>
+            <p>Helpful suggestions for healthy and happy plants.</p>
+        </div>
+		<div id="suggestions">
+			<p style="text-align: center;">Check your weather to get plant care suggestions.</p>
+		</div>
+	</div>
+
+	 <div class="tips">
+        <div class="title">
+            <h2>Simple Plant Care Tips</h2>
+            <p>Small steps make a big difference.</p>
+        </div>
+
+        <div class="container">
+            <div class="card">
+                <h3>💧 Water Properly</h3>
+                <p>
+                    Check the soil before watering.
+                    Avoid giving too much water to your plants.
+                </p>
+            </div>
+
+            <div class="card">
+                <h3>☀️ Provide Sunlight</h3>
+                <p>
+                    Place your plants where they receive
+                    the right amount of sunlight.
+                </p>
+            </div>
+
+            <div class="card">
+                <h3>🌿 Keep Them Healthy</h3>
+                <p>
+                    Remove dry leaves regularly and
+                    check your plants for pests.
+                </p>
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <footer>
+        <h2>🌿 Green Buddy</h2>
+        <p>Your Smart Plant Care Assistant.</p>
+        <p>Grow More. Care Better. Live Greener.</p>
+        <p>© 2026 Green Buddy. All Rights Reserved.</p>
+    </footer>
+
+</body>
+	<script src="script.js"></script>
+</html>
